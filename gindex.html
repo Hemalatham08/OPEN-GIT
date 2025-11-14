@@ -1,11 +1,453 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>git document</title>
+  <meta charset="UTF-8">
+  <title>ShopSmart E-Commerce Portal</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(115deg, #f8fafc 40%, #e0eaff 100%);
+      margin: 0;
+      padding: 0;
+    }
+    nav {
+      background: rgba(17, 41, 78, 0.96);
+      box-shadow: 0 1px 8px #01051a22;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav ul {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      height: 60px;
+    }
+    nav li {
+      margin: 0 1.5em;
+      position: relative;
+    }
+    nav a {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1.1em;
+      letter-spacing: 0.5px;
+      padding: 5px 0;
+      transition: color 0.2s;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+    }
+    nav a::before {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -5px;
+      width: 0%; height: 3px;
+      background: #69c4ff;
+      border-radius: 2px;
+      transition: width 0.3s;
+    }
+    nav a:hover { color: #69c4ff; }
+    nav a:hover::before { width: 100%; }
+
+    main {
+      max-width: 1020px;
+      margin: 2em auto 3em auto;
+      padding: 2em;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px #00448812;
+      position: relative;
+    }
+
+    .hero {
+      background: linear-gradient(115deg, #69c4ff33 55%, #edfafc 100%);
+      border-radius: 14px;
+      padding: 2.2em 1.5em 1.5em 1.5em;
+      text-align: center;
+      box-shadow: 0 4px 18px #007bff13;
+      margin-bottom: 2em;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero h1 {
+      font-size: 2.4em;
+      margin-bottom: 0.2em;
+      color: #094875;
+      letter-spacing: .5px;
+      font-weight: 900;
+      text-shadow: 1px 1px 7px #bfe3ff4b;
+    }
+    .hero p {
+      font-size: 1.25em;
+      color: #263e67;
+      margin-bottom: 1em;
+    }
+    .hero span {
+      display: inline-block;
+      background: #69c4ff33;
+      padding: 0.3em 1.2em;
+      border-radius: 14px;
+      font-size: 1.12em;
+      color: #007bff;
+      box-shadow: 0 2px 8px #007bff11;
+      margin-top: 1em;
+    }
+    .products-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.1em;
+      margin-bottom: 2em;
+    }
+    .product {
+      border: 1px solid #e7eaf1;
+      background: linear-gradient(125deg, #fcfcff 85%, #f0f8ff 100%);
+      box-shadow: 0 1px 14px #16408011;
+      padding: 1em 1em 1.18em 1em;
+      border-radius: 19px;
+      text-align: center;
+      transition: box-shadow 0.21s, transform 0.15s;
+      position: relative;
+    }
+    .product:hover {
+      box-shadow: 0 4px 16px #007bff3a;
+      transform: translateY(-4px) scale(1.03);
+    }
+    .product img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 13px;
+      box-shadow: 0 2px 12px #37a8e633;
+      margin-bottom: 0.6em;
+    }
+    .product h3 {
+      font-size: 1.18em;
+      color: #007bff;
+      font-weight: 700;
+      margin-bottom: 0.4em;
+    }
+    .product p {
+      color: #444d62;
+      font-size: 1.06em;
+      margin-bottom: 0.75em;
+    }
+    .product button {
+      background: linear-gradient(96deg,#51b8fa,#007bff 88%);
+      font-weight: bold;
+      box-shadow: 0 2px 8px #007bff19;
+      padding: 7px 2em;
+      border-radius: 15px;
+      font-size: 1em;
+      margin-top: 0.09em;
+      border: none;
+    }
+    .product button[disabled] {
+      background: #ebebef;
+      color: #888;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    section { margin-bottom: 2em; }
+    h2 { color: #007bff; margin-bottom: 0.5em; }
+    button {
+      background: linear-gradient(96deg,#51b8fa,#007bff 88%);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      padding: 7px 1.4em;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.12s;
+      box-shadow: 0 2px 8px #007bff12;
+      margin-bottom: 0.5em;
+      margin-right: 0.1em;
+    }
+    button:hover {
+      background: linear-gradient(96deg,#007bff,#51b8fa 88%);
+    }
+    form {
+      margin-top: 1em;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      background: #f7f9fa;
+      padding: 0.7em 1em 1em 1em;
+      border-radius: 12px;
+      box-shadow: 0 1px 8px #007bff09;
+    }
+    form input, form textarea, form button {
+      margin: 0.38em 0;
+      padding: 0.63em;
+      font-size: 1.03em;
+      border-radius: 8px;
+      border: 1px solid #c7e1ff;
+      background: #fff;
+    }
+    form textarea {resize: vertical;}
+    .authForm {margin-top: 1em;}
+    .dashboard-tabs {
+      display: flex;
+      gap: 1em;
+      margin-bottom: 1em;
+    }
+    .dashboard-tabs button {
+      padding: 8px 1em;
+      border-radius: 9px;
+      font-size: .97em;
+      margin-right: 0;
+      margin-bottom: 0;
+      box-shadow: none;
+      background: #eaf5ff;
+      color: #007bff;
+      border: 1px solid #b0d5fa;
+      font-weight: 600;
+      transition: background 0.13s, color 0.18s;
+    }
+    .dashboard-tabs button.selected,
+    .dashboard-tabs button:hover {
+      background: linear-gradient(97deg,#70c4ff,#bfdafa 84%);
+      color: #094875;
+      border: 1px solid #70c4ff;
+    }
+    .sectionBox {
+      padding: 1.12em 1em;
+      border: 1px solid #e0eaff;
+      background: #f7fbff;
+      border-radius: 12px;
+      margin-bottom: .5em;
+      color: #093652;
+      font-size: 1.04em;
+      box-shadow: 0 0px 8px #007bff11;
+    }
+    footer {
+      background: #124073;
+      color: #fff;
+      text-align: center;
+      padding: 1em 0 1.2em 0;
+      font-size: 1.07em;
+      letter-spacing: 0.5px;
+    }
+    @media (max-width: 920px) {
+      .products-list {grid-template-columns: 1fr;}
+      main {padding: 1em;}
+      .hero {padding: 1.1em;}
+      nav ul {height: auto;}
+    }
+  </style>
 </head>
 <body>
-    
+  <nav>
+    <ul>
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('products')">Product Items</a></li>
+      <li><a onclick="showPage('about')">About Us</a></li>
+      <li><a onclick="showPage('contact')">Contact Us</a></li>
+      <li><a onclick="showPage('account')">Account</a></li>
+    </ul>
+  </nav>
+  <main>
+    <!-- Home -->
+    <section id="home">
+      <div class="hero">
+        <h1>ShopSmart</h1>
+        <p>Where shopping meets satisfaction—explore, discover, and bring home what you love!</p>
+        <span>Big deals. Fast delivery. Trusted service.</span>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" style="display:none;">
+      <h2>Most Popular Items</h2>
+      <div class="products-list">
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1513708927688-6d83119a1a7a?auto=format&fit=crop&w=400&q=80" alt="Headphones">
+          <h3>Wireless Headphones</h3>
+          <p>Experience premium sound quality with noise cancellation.</p>
+          <p><strong>$59.99</strong></p>
+          <button disabled>Add to Cart</button>
+        </div>
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1495106245171-2d716f91b97b?auto=format&fit=crop&w=400&q=80" alt="Sneakers">
+          <h3>Men's Sneakers</h3>
+          <p>Stay comfortable and stylish all day long.</p>
+          <p><strong>$42.50</strong></p>
+          <button disabled>Add to Cart</button>
+        </div>
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Wrist Watch">
+          <h3>Classic Wrist Watch</h3>
+          <p>Elegant design meets top durability—limited stock!</p>
+          <p><strong>$115.00</strong></p>
+          <button disabled>Add to Cart</button>
+        </div>
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1512499617640-c2f9992b2a85?auto=format&fit=crop&w=400&q=80" alt="Backpack">
+          <h3>Smart Backpack</h3>
+          <p>Spacious, trendy, and water resistant. Perfect for travel.</p>
+          <p><strong>$38.99</strong></p>
+          <button disabled>Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" style="display:none;">
+      <h2>About ShopSmart</h2>
+      <p>ShopSmart is India's favorite online shop for electronics, fashion, and essentials. Our community of buyers trust us for genuine products, lightning-fast delivery, and 24/7 responsive customer care.</p>
+      <ul>
+        <li><strong>1000+ products</strong> from global brands.</li>
+        <li><strong>Easy returns & exchanges</strong>.</li>
+        <li><strong>Multiple payment options</strong>: cards, wallets, UPI.</li>
+      </ul>
+    </section>
+
+    <!-- Contact Us -->
+    <section id="contact" style="display:none;">
+      <h2>Contact Us</h2>
+      <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <div style="margin-top:1.5em;font-size:1.05em;">
+        <strong>Email:</strong> support@shopsmart.com<br>
+        <strong>Phone:</strong> +91-99988 12345
+      </div>
+    </section>
+
+    <!-- Account: Login/Register -->
+    <section id="account" style="display:none;">
+      <h2>My Account</h2>
+      <div style="margin-bottom:1em;">
+        <button onclick="showForm('login')">Login</button>
+        <button onclick="showForm('register')">Register</button>
+      </div>
+      <form id="loginForm" class="authForm" style="display:none;" onsubmit="return validateLogin()">
+        <input id="loginEmail" type="email" placeholder="Email" required>
+        <input id="loginPassword" type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <form id="registerForm" class="authForm" style="display:none;" onsubmit="return validateRegister()">
+        <input id="regUsername" type="text" placeholder="Username" required>
+        <input id="regEmail" type="email" placeholder="Email" required>
+        <input id="regPassword" type="password" placeholder="Password" required>
+        <input id="regConfirm" type="password" placeholder="Confirm Password" required>
+        <button type="submit">Register</button>
+      </form>
+    </section>
+
+    <!-- User Dashboard -->
+    <section id="dashboard" style="display:none;">
+      <h2>User Dashboard</h2>
+      <div class="dashboard-tabs">
+        <button onclick="showSection('orders')" id="ordersTab">Orders</button>
+        <button onclick="showSection('wishlist')" id="wishlistTab">Wishlist</button>
+        <button onclick="showSection('reviews')" id="reviewsTab">Comments & Reviews</button>
+        <button onclick="showSection('support')" id="supportTab">Customer Care</button>
+        <button onclick="showSection('report')" id="reportTab">Reporting</button>
+      </div>
+      <div id="orders" class="sectionBox">No orders yet.</div>
+      <div id="wishlist" class="sectionBox" style="display:none;">Your wishlist is empty.</div>
+      <div id="reviews" class="sectionBox" style="display:none;">No comments or reviews yet.</div>
+      <div id="support" class="sectionBox" style="display:none;">Email: support@shopsmart.com<br>Phone: +91-99988 12345</div>
+      <div id="report" class="sectionBox" style="display:none;">Report issues to our support email.</div>
+      <button style="margin-top:1em;" onclick="logout()">Logout</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ShopSmart E-Commerce | Designed for project demo</p>
+  </footer>
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('main section').forEach(sec => sec.style.display = 'none');
+      if (pageId === 'account') {
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('account').style.display = 'block';
+        showForm(null);
+      } else {
+        document.getElementById(pageId).style.display = 'block';
+      }
+      window.scrollTo(0,0);
+    }
+    function showForm(formType) {
+      document.getElementById('loginForm').style.display = (formType === 'login') ? 'block' : 'none';
+      document.getElementById('registerForm').style.display = (formType === 'register') ? 'block' : 'none';
+    }
+    function validateLogin() {
+      const email = document.getElementById('loginEmail').value;
+      const pwd = document.getElementById('loginPassword').value;
+      if (!email || !pwd) {
+        alert('All fields required.');
+        return false;
+      }
+      alert('Login successful (demo only).');
+      showDashboard();
+      return false;
+    }
+    function validateRegister() {
+      const uname = document.getElementById('regUsername').value;
+      const email = document.getElementById('regEmail').value;
+      const pwd = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirm').value;
+      if (!uname || !email || !pwd || !confirm) {
+        alert('All fields required.');
+        return false;
+      }
+      if (pwd !== confirm) {
+        alert('Passwords do not match.');
+        return false;
+      }
+      if (pwd.length < 6) {
+        alert('Password must be at least 6 characters.');
+        return false;
+      }
+      alert('Registration successful (demo only).');
+      showDashboard();
+      return false;
+    }
+    function showDashboard() {
+      document.querySelectorAll('main section').forEach(sec => sec.style.display = 'none');
+      document.getElementById('dashboard').style.display = 'block';
+      showSection('orders');
+      setTabSelected('orders');
+    }
+    function showSection(sectionId) {
+      document.querySelectorAll('#dashboard .sectionBox').forEach(box => box.style.display = 'none');
+      document.getElementById(sectionId).style.display = 'block';
+      setTabSelected(sectionId);
+    }
+    function setTabSelected(tabName) {
+      ['ordersTab','wishlistTab','reviewsTab','supportTab','reportTab'].forEach(function(tab){
+        let el = document.getElementById(tab);
+        if (tab.toLowerCase().indexOf(tabName) !== -1)
+          el.classList.add('selected');
+        else
+          el.classList.remove('selected');
+      });
+    }
+    function logout() {
+      showPage('home');
+      alert('Logged out (demo only).');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('contactForm').onsubmit = function(e) {
+        e.preventDefault();
+        alert('Message sent (demo only).');
+        this.reset();
+        return false;
+      };
+    });
+    showPage('home'); // initial landing
+  </script>
 </body>
 </html>
